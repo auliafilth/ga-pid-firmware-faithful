@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this code or data, please cite the article below."
-title: "ga-pid-firmware-faithful: code, firmware and data for firmware-faithful GA-PID tuning of a DC motor speed drive"
+title: "ga-pid-firmware-faithful: code, firmware and data for GA-PID tuning of an Arduino DC motor speed drive with an embedded-loop simulator"
 authors:
   - family-names: Rahman
     given-names: Aulia
@@ -18,7 +18,7 @@ license: MIT
 repository-code: "https://github.com/auliafilth/ga-pid-firmware-faithful"
 preferred-citation:
   type: article
-  title: "Closing the Simulation-to-Hardware Gap in Genetic-Algorithm PID Tuning of a Low-Cost DC Motor Speed Drive under Load Variation: A Firmware-Faithful Multi-Model Approach"
+  title: "Genetic-Algorithm PID Tuning of an Arduino DC Motor Speed Drive Using an Embedded-Loop Simulator and Multiple Load Models"
   authors:
     - family-names: Rahman
       given-names: Aulia

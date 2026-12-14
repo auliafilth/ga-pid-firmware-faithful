@@ -2,7 +2,7 @@
 
 Code, Arduino firmware and data for the article
 
-> **A. Rahman, Vishal, A. Mufti, and F. Heltha**, "Closing the Simulation-to-Hardware Gap in Genetic-Algorithm PID Tuning of a Low-Cost DC Motor Speed Drive under Load Variation: A Firmware-Faithful Multi-Model Approach," submitted to *International Journal of Control, Automation, and Systems*, 2026.
+> **A. Rahman, Vishal, A. Mufti, and F. Heltha**, "Genetic-Algorithm PID Tuning of an Arduino DC Motor Speed Drive Using an Embedded-Loop Simulator and Multiple Load Models," submitted to *International Journal of Control, Automation, and Systems*, 2026.
 
 Department of Electrical and Computer Engineering, Universitas Syiah Kuala, Banda Aceh, Indonesia.
 Contact: Aulia Rahman (aurahmn@usk.ac.id). License: MIT (see `LICENSE`).
@@ -10,7 +10,7 @@ Contact: Aulia Rahman (aurahmn@usk.ac.id). License: MIT (see `LICENSE`).
 **Data in this repository**
 * `data/pid_no_load_THESIS-MULTI_r1_thesisTable4-5.csv` – archived raw hardware log of the original campaign (multi-model gains, no load).
 * `data/thesis_digitised/` – step and load-change responses of the original campaign, digitised from the logged-response figures (mean deviation 1.1 RPM from the raw log above).
-* `results/` – multi-seed GA reproduction of the original design (`thesis_ga_seeds.json`), re-tuning on the firmware-faithful simulator (`proposed_ga_prelim.json`), preliminary per-load models and predicted metrics.
+* `results/` – multi-seed GA reproduction of the original design (`thesis_ga_seeds.json`), re-tuning on the embedded-loop simulator (`proposed_ga_prelim.json`), preliminary per-load models and predicted metrics.
 
 ---
 
@@ -92,7 +92,7 @@ Check the gearbox ratio printed on the motor (the sketch assumes 4.4).
    ```
    Look at `figures\identification_*.png`: the dashed model line should follow the measured speed (fit > 85 %).
 
-## 4. Tune with the GA on the firmware-faithful simulator — a few minutes
+## 4. Tune with the GA on the embedded-loop simulator — a few minutes
 
 ```powershell
 python ga_tune.py --mode single --seeds 20
@@ -132,7 +132,7 @@ creates `results\hardware_metrics.csv`, `paper\tables\tab_hardware.tex` (mean ±
 config/plant_config.yaml   single source of truth (hardware, firmware, loads, models, GA, gain registry)
 firmware/motor_ident/      open-loop identification sketch
 firmware/pid_speed/        PID sketch (thesis loop + gain-ID header + PWM logging + optional quadrature)
-gapid/fwsim.py             firmware-faithful simulator + metric definitions (stepinfo-style, ITAE in RPM·s²)
+gapid/fwsim.py             embedded-loop simulator + metric definitions (stepinfo-style, ITAE in RPM·s²)
 gapid/physics.py           consistent physical model, inertia formulas, unit conversion
 gapid/identify.py          open-loop and closed-loop identification
 gapid/ga.py                GA with the thesis operators, seeds, registry
