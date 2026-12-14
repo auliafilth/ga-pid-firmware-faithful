@@ -2,7 +2,7 @@
 
 Code, Arduino firmware and data for the article
 
-> **A. Rahman, Vishal, A. Mufti, and F. Heltha**, "Genetic-Algorithm PID Tuning of an Arduino DC Motor Speed Drive Using an Embedded-Loop Simulator and Multiple Load Models," submitted to *International Journal of Control, Automation, and Systems*, 2026.
+> **A. Rahman, Vishal, A. Mufti, and F. Heltha**, "Genetic-Algorithm PID Tuning of a DC Motor Speed Drive Using an Embedded-Loop Simulator and Multiple Load Models," submitted to *International Journal of Control, Automation, and Systems*, 2026.
 
 Department of Electrical and Computer Engineering, Universitas Syiah Kuala, Banda Aceh, Indonesia.
 Contact: Aulia Rahman (aurahmn@usk.ac.id). License: MIT (see `LICENSE`).

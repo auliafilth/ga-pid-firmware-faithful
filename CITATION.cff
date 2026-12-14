@@ -18,7 +18,7 @@ license: MIT
 repository-code: "https://github.com/auliafilth/ga-pid-firmware-faithful"
 preferred-citation:
   type: article
-  title: "Genetic-Algorithm PID Tuning of an Arduino DC Motor Speed Drive Using an Embedded-Loop Simulator and Multiple Load Models"
+  title: "Genetic-Algorithm PID Tuning of a DC Motor Speed Drive Using an Embedded-Loop Simulator and Multiple Load Models"
   authors:
     - family-names: Rahman
       given-names: Aulia
