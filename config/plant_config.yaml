@@ -1,0 +1,104 @@
+# ===================================================================
+#  plant_config.yaml  -  SINGLE SOURCE OF TRUTH  (fix for problem 1)
+# ===================================================================
+# Every script (physics.py, identify.py, ga_tune.py, evaluate.py) and the
+# Arduino sketches read their numbers from here.  If you change a value,
+# change it here only, then re-run `python run_all.py`.
+# The paper's tables (paper/tables/*.tex) are regenerated from these values,
+# so the text, the code and the tables can no longer disagree.
+
+hardware:
+  motor: "JGA25-370 geared DC motor with Hall encoder"
+  supply_voltage: 12.0          # V, at the L298N input (measure it!)
+  driver: "L298N (unidirectional use, ENA PWM on D10)"
+  mcu: "Arduino Uno (ATmega328P, 16 MHz)"
+  encoder_ppr: 11               # pulses per motor revolution per channel (datasheet)
+  gear_ratio: 4.4               # CHECK the label on your gearbox (the sketch uses 4.4)
+
+firmware:                       # must match pid_speed.ino and motor_ident.ino
+  dt: 0.05                      # control period [s]
+  ppr: 11.0
+  edges_per_pulse: 1            # 1 = RISING on channel B only (thesis set-up); 4 = full quadrature
+  gear_ratio: 4.4
+  filter_alpha: 0.2             # first-order IIR on the measured speed
+  pwm_max: 255
+  integral_max: 1000.0
+  deriv_on_measurement: false
+  substeps: 10                  # plant integration sub-steps per control period (simulation only)
+
+experiment:
+  setpoint_rpm: 500.0
+  duration_s: 2.0               # record length used for ITAE / step metrics
+  load_change_duration_s: 6.0   # record length for the in-operation load change test
+
+# Physical parameters used in the thesis (Table 3.2).  They came from a public
+# repository, NOT from this motor - keep them only for the simulation study.
+physics:
+  Ra: 4.98
+  La: 0.0038
+  Kt: 0.5766
+  Kb: 0.577
+  Jm: 0.0019258
+  Bm: 0.00171
+
+# Loads.  Measure mass with a kitchen scale and the outer/inner radius with a
+# caliper.  `shape` decides the inertia formula (see physics.load_inertia):
+#   disc   : J = 1/2 m r^2   (solid wheel)
+#   ring   : J = m r^2       (what the thesis assumed)
+#   annulus: J = 1/2 m (r^2 + r_i^2)
+loads:
+  - {name: "no_load",    mass_kg: 0.0, radius_m: 0.031, shape: disc}
+  - {name: "light_100g", mass_kg: 0.1, radius_m: 0.031, shape: disc}
+  - {name: "heavy_300g", mass_kg: 0.3, radius_m: 0.031, shape: disc}
+
+# Identified PWM->RPM models (written by identify_plant.py; one entry per load).
+# The values below are PRELIMINARY: each load's (K, tau) was fitted so that the
+# firmware-faithful simulation of the thesis MULTI gains reproduces the thesis
+# hardware metrics (rise time, overshoot, ITAE; thesis Sec. 4.5), with L = 10 ms.
+# They let you run the whole pipeline now.  Replace them with open-loop data:
+#   python log_serial.py --port COM5 ident --tag no_load   (etc.)
+#   python identify_plant.py data/ident_*.csv
+identified_models:
+  - {name: no_load,    type: FOPDT, K: 4.2035, tau: 0.01151, L: 0.010, u0: 0.0, source: "preliminary (fit to thesis multi-gain metrics)"}
+  - {name: light_100g, type: FOPDT, K: 3.5668, tau: 0.05359, L: 0.010, u0: 0.0, source: "preliminary (fit to thesis multi-gain metrics)"}
+  - {name: heavy_300g, type: FOPDT, K: 3.5909, tau: 0.10149, L: 0.010, u0: 0.0, source: "preliminary (fit to thesis multi-gain metrics)"}
+
+# Genetic algorithm (operators reproduce the thesis MATLAB code exactly)
+ga:
+  population: 30
+  generations: 100
+  crossover_prob: 0.8
+  mutation_prob: 0.2
+  bounds_lower: [0.0, 0.0, 0.0]     # Kp, Ki, Kd  (firmware units)
+  bounds_upper: [2.0, 2.0, 1.0]     # the bounds the thesis CODE actually used
+  multi_alpha: 0.5                  # J = mean(ITAE) + alpha * std(ITAE)
+  seeds: 20                         # independent runs per configuration
+  sensitivity:                      # one-factor-at-a-time study (Table 4.4 of the thesis)
+    generations: [60, 100, 150]
+    crossover_prob: [0.6, 0.7, 0.8]
+    mutation_prob: [0.1, 0.2, 0.3]
+
+# Gains that were actually flashed in the thesis experiments (problem 3).
+# Recovered from the GA convergence plots (thesis Fig. 4.1 and Fig. 4.7)
+# and confirmed by re-computing the ITAE of the archived log (16.4952).
+gain_registry:
+  - id: "THESIS-SINGLE"
+    Kp: 1.7712
+    Ki: 1.5677
+    Kd: 0.0063
+    origin: "GA on one physical model (no load), pop 30, gen 100, Pc 0.8, Pm 0.2 - thesis Fig. 4.1"
+  - id: "THESIS-MULTI"
+    Kp: 1.9361
+    Ki: 1.4719
+    Kd: 0.0183
+    origin: "GA on three physical models, mean+0.5*std ITAE, pop 30, gen 100, Pc 0.8, Pm 0.2 - thesis Fig. 4.7"
+  - id: "PROP-SINGLE-PRELIM"
+    Kp: 1.0236
+    Ki: 1.9579
+    Kd: 0.0295
+    origin: "GA (thesis operators) on firmware-faithful sim, preliminary no-load model, best of 20 seeds (seed 4). Re-tune after identification."
+  - id: "PROP-MULTI-PRELIM"
+    Kp: 0.9823
+    Ki: 1.4816
+    Kd: 0.0479
+    origin: "GA on firmware-faithful sim, 3 preliminary load models, mean+0.5*SD ITAE, best of 20 seeds (seed 17). Re-tune after identification."
