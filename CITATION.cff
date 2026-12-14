@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the article below."
+title: "ga-pid-firmware-faithful: code, firmware and data for firmware-faithful GA-PID tuning of a DC motor speed drive"
+authors:
+  - family-names: Rahman
+    given-names: Aulia
+    affiliation: "Universitas Syiah Kuala"
+    email: aurahmn@usk.ac.id
+  - name: Vishal
+    affiliation: "Universitas Syiah Kuala"
+  - family-names: Mufti
+    given-names: Alfatirta
+    affiliation: "Universitas Syiah Kuala"
+  - family-names: Heltha
+    given-names: Fahri
+    affiliation: "Universitas Syiah Kuala; UCSI University"
+license: MIT
+repository-code: "https://github.com/auliafilth/ga-pid-firmware-faithful"
+preferred-citation:
+  type: article
+  title: "Closing the Simulation-to-Hardware Gap in Genetic-Algorithm PID Tuning of a Low-Cost DC Motor Speed Drive under Load Variation: A Firmware-Faithful Multi-Model Approach"
+  authors:
+    - family-names: Rahman
+      given-names: Aulia
+    - name: Vishal
+    - family-names: Mufti
+      given-names: Alfatirta
+    - family-names: Heltha
+      given-names: Fahri
+  journal: "International Journal of Control, Automation, and Systems"
+  status: submitted
+  year: 2026
