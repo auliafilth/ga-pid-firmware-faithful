@@ -16,9 +16,7 @@ Contact: Aulia Rahman (aurahmn@usk.ac.id). License: MIT (see `LICENSE`).
 
 # Reproducibility package (Windows step-by-step)
 
-This folder fixes problems 1–3 from the review of the thesis
-*"Optimasi Parameter PID Menggunakan Algoritma Genetika Berbasis Multi Transfer Function…"* (Vishal, 2026)
-and regenerates every number, table and figure of the journal manuscript.
+The package addresses three issues found when the original undergraduate study (Vishal, *Optimasi Parameter PID Menggunakan Algoritma Genetika Berbasis Multi Transfer Function…*, Universitas Syiah Kuala, 2026) was re-examined, and regenerates the numbers, tables and figures of the article.
 
 | Problem | What was wrong | What fixes it here |
 |---|---|---|
@@ -44,7 +42,7 @@ Step-by-step guide in Indonesian: **PANDUAN_WINDOWS.md**. The manual steps below
 
 ## 0. What you need
 
-* Windows 10/11 PC (your RTX 6000 PC is fine; no GPU needed)
+* Windows 10/11 PC (no GPU needed)
 * Arduino IDE 2.x — https://www.arduino.cc/en/software
 * Python 3.10–3.12 — https://www.python.org/downloads/ (**tick "Add python.exe to PATH"** during install)
 * The test bench: Arduino Uno, L298N, JGA25-370 motor with encoder, 12 V supply, 100 g and 300 g wheels, kitchen scale, caliper
@@ -124,9 +122,9 @@ The best runs are stored as `GA-SINGLE-ID-base-best` and `GA-MULTI-ID-base-best`
 ```powershell
 python evaluate.py data\pid_*.csv
 ```
-creates `results\hardware_metrics.csv`, `paper\tables\tab_hardware.tex` (mean ± SD) and English 600-dpi figures in `figures\` (`step_<load>.png`, `sim_vs_hw_<load>_<gain>.png`, also as vector PDF). Copy `tab_hardware.tex` and the figures into the Overleaf project and replace the red `[...]` placeholders in Section 5.5.
+creates `results\hardware_metrics.csv`, `paper\tables\tab_hardware.tex` (mean ± SD) and English 600-dpi figures in `figures\` (`step_<load>.png`, `sim_vs_hw_<load>_<gain>.png`, also as vector PDF). Copy `tab_hardware.tex` and the figures into the manuscript.
 
-**Old thesis logs:** if Vishal still has the `.txt` logs from the thesis (time, setpoint, speed), put them in `data\` named like `pid_no_load_THESIS-MULTI_r1_old.csv` and run `evaluate.py` on them to get English versions of thesis Figs. 4.20–4.24.
+**Original logs:** raw `.txt` logs of the original campaign (time, setpoint, speed) can be placed in `data\` as `pid_<load>_<gain-id>_r1_old.csv` and evaluated with `evaluate.py`.
 
 ## Folder map
 
